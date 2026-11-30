@@ -1,31 +1,60 @@
-import Head from 'next/head';
-import Link from 'next/link';
-import Image from 'next/image';
 import Background from './Background';
-import { Fade } from "react-awesome-reveal";
+import { Fade } from 'react-awesome-reveal';
+import { FaGithub, FaLinkedin, FaFileAlt } from 'react-icons/fa';
 import styles from '../styles/Intro.module.css';
 
 export default function Intro() {
   return (
-    <div className={`${styles.hero} background dark:bg-gray-900 bg-blue-600`}>
-      <div className="md:flex relative">
-        <div className={styles.message}>
-          <Fade duration={2500} >
-            <p className="text-6xl font-bold">Anthony <span className="text-blue-300">Sim</span></p>
-          </Fade>
-          <Fade direction="right" duration={900} delay={800}>
-            <p className="text-2xl font-extrabold"><span className="text-blue-300">Software </span>Engineer</p>
-          </Fade>
-          <Fade direction="up" duration={900} delay={1800}>
-            <div>
-              <a className={styles.button} target="_blank" rel="noreferrer" href="https://github.com/anthonysim">Github</a>
-              &nbsp;<a className={styles.button} target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/sim-anthony/">LinkedIn</a>
-              <a className={styles.resumeButton} target="_blank" rel="noreferrer" href="https://drive.google.com/file/d/1MJ8GeGwLb-0uwPI5lpLQwQM1ilE39goE/view?usp=sharing">Resume</a>
-            </div>
-          </Fade>
-        </div >
+    <section className={styles.hero}>
+      <div className={styles.content}>
+        <Fade triggerOnce duration={800}>
+          <div className="mb-6">
+            <span className="section-eyebrow">Software Engineer</span>
+          </div>
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight">
+            Anthony <span className="accent-gradient-text">Sim</span>
+          </h1>
+        </Fade>
+
+        <Fade triggerOnce direction="up" duration={700} delay={200}>
+          <p className="mt-5 text-lg sm:text-xl text-secondary max-w-xl mx-auto leading-relaxed">
+            Full-stack engineer building clean, scalable web applications with modern JavaScript, React, and Next.js.
+          </p>
+        </Fade>
+
+        <Fade triggerOnce direction="up" duration={700} delay={350}>
+          <div className={styles.actions}>
+            <a
+              className="btn-primary"
+              target="_blank"
+              rel="noreferrer"
+              href="https://drive.google.com/file/d/1MJ8GeGwLb-0uwPI5lpLQwQM1ilE39goE/view?usp=sharing"
+            >
+              <FaFileAlt className="text-sm" />
+              <span>Resume</span>
+            </a>
+            <a
+              className="btn-secondary"
+              target="_blank"
+              rel="noreferrer"
+              href="https://github.com/anthonysim"
+            >
+              <FaGithub className="text-base" />
+              <span>GitHub</span>
+            </a>
+            <a
+              className="btn-secondary"
+              target="_blank"
+              rel="noreferrer"
+              href="https://www.linkedin.com/in/sim-anthony/"
+            >
+              <FaLinkedin className="text-base" />
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </Fade>
       </div>
       <Background />
-    </div>
-  )
+    </section>
+  );
 }

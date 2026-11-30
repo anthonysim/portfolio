@@ -1,27 +1,42 @@
-import Head from 'next/head';
-import Link from 'next/link';
-import Image from 'next/image';
 import styles from '../styles/Home.module.css';
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { AiOutlineMail } from "react-icons/ai";
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { AiOutlineMail } from 'react-icons/ai';
 
 export default function Footer() {
   return (
-    <div className="dark:bg-gray-900 bg-gray-900">
-      <footer className={styles.footer}>
-        <div className="text-white flex text-3xl space-x-8 justify-center pt-4">
-          <a target="_blank" rel="noreferrer" href="https://github.com/anthonysim">
+    <footer className={styles.footer}>
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-sm text-muted">
+          &copy; {new Date().getFullYear()} Anthony Sim &middot; Forgetful SE
+        </p>
+        <div className="flex items-center space-x-2">
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://github.com/anthonysim"
+            aria-label="GitHub"
+            className="icon-btn icon-btn-sm text-base"
+          >
             <FaGithub />
           </a>
-          <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/sim-anthony">
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://www.linkedin.com/in/sim-anthony"
+            aria-label="LinkedIn"
+            className="icon-btn icon-btn-sm text-base"
+          >
             <FaLinkedin />
           </a>
-          <a href="mailto: anthonyysim@gmail.com">
+          <a
+            href="mailto:anthonyysim@gmail.com"
+            aria-label="Email"
+            className="icon-btn icon-btn-sm text-base"
+          >
             <AiOutlineMail />
           </a>
         </div>
-        <div className=" text-white pt-4">{'© 2021 Anthony Sim | Forgetful SE'}</div>
-      </footer>
-    </div >
-  )
+      </div>
+    </footer>
+  );
 }

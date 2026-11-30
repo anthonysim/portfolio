@@ -1,72 +1,101 @@
-import Head from 'next/head';
-import Link from 'next/link';
-import Image from 'next/image';
-import { Fade } from "react-awesome-reveal";
-import { FaLaptop } from "react-icons/fa";
+import { Fade } from 'react-awesome-reveal';
+import { FaLaptopCode, FaServer, FaVial, FaTools } from 'react-icons/fa';
+
+const categories = [
+  {
+    title: '< FrontEnd />',
+    icon: FaLaptopCode,
+    items: [
+      'React.js',
+      'Next.js',
+      'JavaScript',
+      'TypeScript',
+      'HTML / CSS / SASS',
+      'Redux',
+      'Tailwind CSS',
+      'Bootstrap',
+      'Styled Components',
+    ],
+  },
+  {
+    title: '< BackEnd />',
+    icon: FaServer,
+    items: [
+      'Express.js',
+      'Node.js',
+      'MongoDB',
+      'Mongoose',
+      'Postgres',
+      'MySQL',
+    ],
+  },
+  {
+    title: '< Testing />',
+    icon: FaVial,
+    items: [
+      'Chai',
+      'Mocha',
+      'New Relic',
+      'LoaderIO',
+      'Enzyme',
+      'Jest',
+    ],
+  },
+  {
+    title: '< Other />',
+    icon: FaTools,
+    items: [
+      'Git / GitHub',
+      'Webpack',
+      'Babel',
+      'NPM',
+      'Azure DevOps',
+    ],
+  },
+];
 
 export default function TechList() {
   return (
-    <div>
-      <Fade duration={1500}>
-        <h3 className=" flex text-3xl sm:text-4xl leading-normal font-extrabold tracking-tight text-blue-600">Technologies&nbsp;&nbsp;<FaLaptop /></h3>
+    <section className="w-full">
+      <Fade triggerOnce duration={800}>
+        <div className="text-center mb-12">
+          <span className="section-eyebrow mb-4">Tech Stack</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Technologies &amp; <span className="accent-gradient-text">Tools</span>
+          </h2>
+        </div>
       </Fade>
-      <br />
-      <br />
-      <div className="lg:grid grid-flow-row grid-cols-4 gap-x-20 gap-y-2">
-        {/* Titles */}
-        <Fade direction="up">
-          <div className="uppercase font-bold hidden lg:block">{`< FrontEnd />`}</div>
-          <div className="uppercase font-bold hidden lg:block">{`< BackEnd />`}</div>
-          <div className="uppercase font-bold hidden lg:block">{`< Testing />`}</div>
-          <div className="uppercase font-bold hidden lg:block">{`< Other />`}</div>
 
-          {/* Front-End */}
-          <div>
-            <ul className="list-disc">
-              <li>React.js</li>
-              <li>Next.js</li>
-              <li>Javascript | Typescript</li>
-              <li>HTML | CSS | SASS</li>
-              <li>Redux</li>
-              <li>Tailwind CSS</li>
-              <li>Bootstrap</li>
-              <li>Styled Components</li>
-            </ul>
-          </div>
+      <Fade triggerOnce direction="up" duration={700}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+          {categories.map((category) => {
+            const Icon = category.icon;
+            return (
+              <div
+                key={category.title}
+                className="surface-card surface-card-interactive p-6 flex flex-col"
+              >
+                <div className="flex items-center space-x-3 mb-5">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-blue-50 dark:bg-gray-800 text-blue-600 dark:text-blue-400">
+                    <Icon className="text-lg" />
+                  </div>
+                  <h3 className="font-mono text-sm font-semibold tracking-tight">
+                    {category.title}
+                  </h3>
+                </div>
 
-          {/* Back-End */}
-          <div>
-            <ul className="list-disc">
-              <li>Express.js | Node.js</li>
-              <li>MongoDB | Mongoose</li>
-              <li>Postgres</li>
-              <li>mySQL</li>
-            </ul>
-          </div>
-
-          {/* Testing*/}
-          <div>
-            <ul className="list-disc">
-              <li>Chai | Mocha</li>
-              <li>New Relic</li>
-              <li>LoaderIO</li>
-              <li>Enzyme</li>
-              <li>Jest</li>
-            </ul>
-          </div>
-
-          {/* Dev-Tools */}
-          <div>
-            <ul className="list-disc">
-              <li>Git | Github</li>
-              <li>Webpack</li>
-              <li>Babel</li>
-              <li>NPM</li>
-              <li>Azure DevOps</li>
-            </ul>
-          </div>
-        </Fade>
-      </div >
-    </div>
-  )
+                <div className="flex flex-wrap gap-2">
+                  {category.items.map((tech) => (
+                    <span key={tech} className="tech-pill">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Fade>
+    </section>
+  );
 }

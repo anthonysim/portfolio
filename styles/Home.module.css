@@ -1,37 +1,22 @@
 .container {
-  /* min-height: 100vh; */
-  padding: 0 0.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  /* height: 100vh; */
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
 .main {
-  padding: 5rem 0;
+  padding: 4.5rem 0 5.5rem;
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  width: 100%;
 }
-
-
-/* FOOTER */
 
 .footer {
-  border-top: 1px solid #eaeaea;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
   flex-shrink: 0;
-  /* Prevent Chrome, Opera, and Safari from letting these items shrink to smaller than their content's default minimum size. */
-  padding: 17px;
-  color: black;
-  text-align: center;
-}
-
-@media (max-width: 600px) {
-  .grid {
-    width: 100%;
-    flex-direction: column;
-  }
+  padding: 1rem 1.5rem;
 }
